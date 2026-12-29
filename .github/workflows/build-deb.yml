@@ -1,0 +1,46 @@
+name: Build iOS .deb
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Shared/**"
+      - "iOS/**"
+      - "ReProvision.xcodeproj/**"
+      - "ReProvision.xcworkspace/**"
+      - "Podfile"
+      - "Podfile.lock"
+      - ".github/workflows/build-deb.yml"
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CocoaPods
+        run: brew install cocoapods
+
+      - name: Install pods
+        run: pod install
+
+      - name: Build ReProvision
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace ReProvision.xcworkspace \
+            -scheme iOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            build | tee build.log
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: reprovision-deb
+          path: iOS/CydiaPackages/*.deb
+          if-no-files-found: error

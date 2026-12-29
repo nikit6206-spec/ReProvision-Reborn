@@ -373,6 +373,9 @@ static NSData *createAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSSt
 - (NSDictionary*)defaultRequestHeaders {
     return @{
         @"X-MMe-Client-Info": self.clientInfoOverride,
+        @"X-Apple-App-Info": @"com.apple.gs.xcode.auth",
+        @"X-Apple-Client-App-Name": @"Xcode",
+        @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
         @"Content-Type": @"text/x-xml-plist",
         @"User-Agent": @"akd/1.0 CFNetwork/978.0.7 Darwin/18.7.0",
         @"Accept": @"*/*"
@@ -446,6 +449,8 @@ static NSData *createAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSSt
         @"Accept": @"text/x-xml-plist",
         @"Accept-Language": @"en-us",
         @"X-Apple-App-Info": @"com.apple.gs.xcode.auth",
+        @"X-Apple-Client-App-Name": @"Xcode",
+        @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
         @"X-Xcode-Version": @"11.2 (11B41)",
     } mutableCopy];
     
@@ -497,6 +502,7 @@ static NSData *createAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSSt
     
             NSMutableDictionary *clientData = @{
                 @"bootstrap": @YES,
+                @"capp": @"Xcode",
                 @"icscrec": @YES,
                 @"loc": NSLocale.currentLocale.localeIdentifier,
                 @"pbe": @NO,
@@ -857,6 +863,7 @@ static NSData *createAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSSt
         @"Accept": @"text/x-xml-plist",
         @"Accept-Language": @"en-us",
         @"X-Apple-Client-App-Name": @"Xcode",
+        @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
         @"X-Apple-App-Info": @"com.apple.gs.xcode.auth",
         @"X-Xcode-Version": @"11.2 (11B41)",
         @"X-Apple-Identity-Token": encodedIdentityToken,
@@ -928,6 +935,7 @@ static NSData *createAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSSt
         @"Accept-Language": @"en-us",
         @"X-Apple-App-Info": @"com.apple.gs.xcode.auth",
         @"X-Apple-Client-App-Name": @"Xcode",
+        @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
         @"X-Xcode-Version": @"11.2 (11B41)",
         @"X-Apple-Identity-Token": encodedIdentityToken,
     } mutableCopy];
@@ -1016,6 +1024,7 @@ static NSData *createAppTokensChecksum(NSData *sk, NSString *adsid, NSArray<NSSt
         @"Accept-Language": @"en-us",
         @"X-Apple-App-Info": @"com.apple.gs.xcode.auth",
         @"X-Apple-Client-App-Name": @"Xcode",
+        @"X-Apple-I-Client-Bundle-Id": @"com.apple.dt.Xcode",
         @"X-Xcode-Version": @"11.2 (11B41)",
         @"X-Apple-Identity-Token": encodedIdentityToken,
     } mutableCopy];

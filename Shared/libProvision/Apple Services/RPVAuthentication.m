@@ -131,6 +131,8 @@
     
     // Override some auth parameters
     [result setObject:@"com.apple.gs.xcode.auth" forKey:@"X-Apple-App-Info"];
+    [result setObject:@"Xcode" forKey:@"X-Apple-Client-App-Name"];
+    [result setObject:@"com.apple.dt.Xcode" forKey:@"X-Apple-I-Client-Bundle-Id"];
     [result setObject:self.loginImpl.clientInfoOverride forKey:@"X-MMe-Client-Info"];
     
     return result;
