@@ -14,12 +14,18 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install CocoaPods
-        run: brew install cocoapods
+      - name: Ensure CocoaPods
+        run: |
+          set -e
+          if ! command -v pod >/dev/null 2>&1; then
+            sudo gem install cocoapods --no-document
+          fi
+          pod --version
 
       - name: Install pods
         run: pod install
@@ -36,7 +42,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            build | tee build.log
+            build 2>&1 | tee build.log
 
       - name: Upload .deb
         uses: actions/upload-artifact@v4
