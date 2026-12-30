@@ -30,6 +30,17 @@ jobs:
       - name: Install pods
         run: pod install
 
+      - name: Create placeholder GoogleService-Info.plist
+        run: |
+          cat > iOS/GoogleService-Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+          </dict>
+          </plist>
+          EOF
+
       - name: Build ReProvision
         run: |
           set -o pipefail
@@ -46,9 +57,19 @@ jobs:
             CLANG_WARN_STRICT_PROTOTYPES=NO \
             build 2>&1 | tee build.log
 
+      - name: Package .deb
+        run: |
+          set -e
+          rm -f iOS/Package/Applications/ReProvision.app/GoogleService-Info.plist
+          if ! command -v dpkg-deb >/dev/null 2>&1; then
+            brew install dpkg
+          fi
+          dpkg-deb --build --root-owner-group iOS/Package reprovision.deb
+          ls -la reprovision.deb
+
       - name: Upload .deb
         uses: actions/upload-artifact@v4
         with:
           name: reprovision-deb
-          path: iOS/CydiaPackages/*.deb
+          path: reprovision.deb
           if-no-files-found: error
